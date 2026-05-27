@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Website</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .quiz-container {
+            width: 90%;
+            max-width: 500px;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .question {
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: #222;
+        }
+
+        .option {
+            background: #f1f1f1;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .option:hover {
+            background: #dbeafe;
+            transform: scale(1.02);
+        }
+
+        .correct {
+            background: #4ade80 !important;
+            color: white;
+        }
+
+        .wrong {
+            background: #f87171 !important;
+            color: white;
+        }
+
+        #next-btn {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 10px;
+            background: #2563eb;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #next-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .score {
+            text-align: center;
+            font-size: 24px;
+            color: #111;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="quiz-container">
+        <h1>HTML Quiz</h1>
+
+        <div id="quiz">
+            <div class="question" id="question">Question here</div>
+
+            <div id="options"></div>
+
+            <button id="next-btn">Next Question</button>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "What does HTML stand for?",
+                options: [
+                    "Hyper Text Markup Language",
+                    "High Transfer Machine Language",
+                    "Hyperlink Mark Language",
+                    "Home Tool Markup Language"
+                ],
+                answer: 0
+            },
+            {
+                question: "Which tag is used to insert an image in HTML?",
+                options: [
+                    "<picture>",
+                    "<img>",
+                    "<image>",
+                    "<src>"
+                ],
+                answer: 1
+            },
+            {
+                question: "Which HTML tag is used to create a hyperlink?",
+                options: [
+                    "<link>",
+                    "<a>",
+                    "<href>",
+                    "<hyper>"
+                ],
+                answer: 1
+            },
+            {
+                question: "Which tag is used for the largest heading?",
+                options: [
+                    "<h6>",
+                    "<head>",
+                    "<heading>",
+                    "<h1>"
+                ],
+                answer: 3
+            },
+            {
+                question: "Which HTML tag is used to make text bold?",
+                options: [
+                    "<bold>",
+                    "<strong>",
+                    "<bld>",
+                    "<text-bold>"
+                ],
+                answer: 1
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+
+        const questionElement = document.getElementById("question");
+        const optionsElement = document.getElementById("options");
+        const nextButton = document.getElementById("next-btn");
+
+        function loadQuestion() {
+            resetState();
+
+            const current = questions[currentQuestion];
+            questionElement.innerText = current.question;
+
+            current.options.forEach((option, index) => {
+                const button = document.createElement("div");
+                button.innerText = option;
+                button.classList.add("option");
+
+                button.addEventListener("click", () => selectAnswer(index, button));
+
+                optionsElement.appendChild(button);
+            });
+        }
+
+        function resetState() {
+            nextButton.style.display = "none";
+            optionsElement.innerHTML = "";
+        }
+
+        function selectAnswer(index, button) {
+            const correctAnswer = questions[currentQuestion].answer;
+            const options = document.querySelectorAll(".option");
+
+            options.forEach(option => option.style.pointerEvents = "none");
+
+            if(index === correctAnswer) {
+                button.classList.add("correct");
+                score++;
+            } else {
+                button.classList.add("wrong");
+                options[correctAnswer].classList.add("correct");
+            }
+
+            nextButton.style.display = "block";
+        }
+
+        nextButton.addEventListener("click", () => {
+            currentQuestion++;
+
+            if(currentQuestion < questions.length) {
+                loadQuestion();
+            } else {
+                showScore();
+            }
+        });
+
+        function showScore() {
+            document.getElementById("quiz").innerHTML = `
+                <div class="score">
+                    🎉 Quiz Finished! <br><br>
+                    Your Score: ${score} / ${questions.length}
+                    <br><br>
+                    <button onclick="location.reload()" id="next-btn">
+                        Play Again
+                    </button>
+                </div>
+            `;
+        }
+
+        loadQuestion();
+    </script>
+
+</body>
+</html>
+```
+
+
+
